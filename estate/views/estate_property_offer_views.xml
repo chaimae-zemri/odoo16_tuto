@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_property_offer" model="ir.actions.act_window">
+        <field name="name">Offers</field>
+        <field name="res_model">estate.property.offer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('property_id.property_type_id', '=', active_id)]</field>
+    </record>
+
+
+     <record id="list_view_offer" model="ir.ui.view">
+        <field name="name">List_view</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <tree string="" decoration-success = "status == 'accepted'"  decoration-danger="status == 'refused'">
+                <field name="price" string="Price"/>
+                <field name="property_id" string="Property Type"/>
+                <field name="partner_id" string="Partner"/>
+                <field name="date_deadline" string="Deadline Date"/>
+                <field name="validity" string="Validity"/>
+                    <button name="accept" type="object" title="accept" icon="fa-check" attrs="{'invisible':['|',('status','=','accepted'),('status','=','refused')]}"/>
+                    <button name="refuse" type="object" title="refuse" icon="fa-times" attrs="{'invisible':['|',('status','=','accepted'),('status','=','refused')]}"/>
+                <field name="status" string="Status" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="form_view_offer" model="ir.ui.view">
+        <field name="name">Form_view</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                <group>
+                    <field name="price" string="Price"/>
+                    <field name="partner_id" string="Partner"/>
+                    <field name="status" string="Status"/>
+                    <field name="date_deadline" string="Deadline Date"/>
+                    <field name="validity" string="Validity"/>
+                </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

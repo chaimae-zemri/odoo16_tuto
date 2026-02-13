@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="test_model_action_type" model="ir.actions.act_window">
+        <field name="name">Property Types</field>
+        <field name="res_model">estate.property.type</field>
+        <field name="view_mode">tree,form,search</field>
+    </record>
+
+    <record id="list_view_type" model="ir.ui.view">
+        <field name="name">List_view</field>
+        <field name="model">estate.property.type</field>
+        <field name="arch" type="xml">
+            <tree string="" >
+                <field name="sequence" widget="handle"/>
+                <field name="name" string="Title"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="form_view_type" model="ir.ui.view">
+        <field name="name">Form Type</field>
+        <field name="model">estate.property.type</field>
+        <field name="arch" type="xml">
+            <form string="Property Types" >
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="action" icon="fa-usd"
+                                name="%(estate.action_property_offer)d" string="Offers">
+                        <field name="offer_count" />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. House"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page string="Properties">
+                            <field name="property_ids">
+                            <tree editable="top">
+                                <field name="name" string="Title"/>
+                                <field name="expected_price" string="Price"/>
+                                <field name="state" string="Status"/>
+                            </tree>
+                            </field>
+
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="search_view_type" model="ir.ui.view">
+        <field name="name">Search view</field>
+        <field name="model">estate.property.type</field>
+        <field name="arch" type="xml">
+            <search string="">
+                <field name="name" string="Title"/>
+                </search>
+        </field>
+    </record>
+
+
+</odoo>
